@@ -42,6 +42,17 @@ node --import tsx scripts/operator/lcx-finance-resident-status.ts --json
 
 它刻意**不管理**认证、模型、Provider、记忆、插件、会话或 Agent——也不要求任何客户端 API Key。
 
+## 可以直接打开的活证据
+
+**[LCX Agent 公开账本 →](https://37n90lk8w51noqtuzzo.traesite.cn)**
+
+运行中的模拟盘只读投影：权益曲线、日/夜周期状态、当前持仓、最近成交、对账状态、
+已平仓盈亏、在跑的规则。单向——浏览器只能读，写不回去。
+
+本地系统不开任何入站端口；投影走白名单（账户 ID、密钥、内部推理、本地路径一律拒绝），
+出站 HMAC-SHA256 签名，云端校验防重放。云缓存为空时返回 `503 initializing`，
+不会把旧快照冒充实时数据。
+
 ## 在做的事
 
 AI 系统与工作流工具；本地模型与评估；有证据支撑的研究实践。
